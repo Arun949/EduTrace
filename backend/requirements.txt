@@ -1,0 +1,27 @@
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+sqlalchemy==2.0.36
+alembic==1.14.0
+psycopg2-binary==2.9.10
+celery==5.4.0
+redis==5.2.1
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+bcrypt==4.0.1
+python-multipart==0.0.12
+pdfplumber==0.11.4
+reportlab==4.2.5
+google-generativeai>=0.8.3
+networkx==3.4.2
+cloudinary==1.41.0
+scikit-learn==1.5.2
+numpy==2.1.3
+pydantic[email]==2.10.3
+pydantic-settings==2.6.1
+python-dotenv==1.0.1
+httpx==0.27.2
+pillow==11.0.0
+# Phase 2 ML — uncomment when GPU available
+# transformers==4.46.3
+# torch==2.5.1
+# torch-geometric==2.6.1

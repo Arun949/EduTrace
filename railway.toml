@@ -1,0 +1,27 @@
+# Railway deployment — EduTrace
+# Deploy each service separately in the Railway dashboard:
+#   1. backend   → root dir: ./backend,  start: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+#   2. worker    → root dir: ./backend,  start: celery -A app.tasks worker --loglevel=info
+#   3. frontend  → root dir: ./frontend, start: npm run build && npx serve -s dist -l $PORT
+#   4. Add PostgreSQL and Redis plugins from the Railway dashboard
+#
+# Required environment variables (set in Railway dashboard for backend + worker):
+#   DATABASE_URL         — auto-set by Railway PostgreSQL plugin
+#   REDIS_URL            — auto-set by Railway Redis plugin
+#   SECRET_KEY           — generate with: python -c "import secrets; print(secrets.token_hex(32))"
+#   GOOGLE_API_KEY       — Gemini API key
+#   SMTP_HOST / SMTP_USER / SMTP_PASSWORD / SMTP_FROM  — Gmail SMTP credentials
+#   APP_URL              — public URL of the frontend (e.g. https://edutrace-frontend.up.railway.app)
+#
+# Frontend env variable:
+#   VITE_API_URL         — public URL of the backend API service
+
+[build]
+builder = "DOCKERFILE"
+
+[deploy]
+startCommand = "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+healthcheckPath = "/health"
+healthcheckTimeout = 300
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 10
